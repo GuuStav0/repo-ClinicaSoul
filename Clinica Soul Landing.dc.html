@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<script>
+(function(){
+  var H=document.documentElement;
+  if(!('IntersectionObserver' in window)) return;
+  H.classList.add('soul-js');
+  var io=new IntersectionObserver(function(es,obs){
+    es.filter(function(e){return e.isIntersecting;})
+      .sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top;})
+      .forEach(function(e,i){
+        obs.unobserve(e.target);
+        setTimeout(function(){e.target.classList.add('soul-in');}, Math.min(i,4)*130);
+      });
+  },{rootMargin:'0px 0px -12% 0px',threshold:0.01});
+  function catchUp(){
+    var n=document.querySelectorAll('[data-reveal]:not(.soul-in)');
+    for(var i=0;i<n.length;i++){
+      if(n[i].getBoundingClientRect().bottom<0){io.unobserve(n[i]);n[i].classList.add('soul-in');}
+    }
+  }
+  function scan(){
+    var n=document.querySelectorAll('[data-reveal]:not(.soul-in):not([data-soul-seen])');
+    for(var i=0;i<n.length;i++){n[i].setAttribute('data-soul-seen','1');io.observe(n[i]);}
+    catchUp();
+  }
+  window.addEventListener('scroll',catchUp,{passive:true});
+  window.addEventListener('resize',catchUp,{passive:true});
+  function boot(){
+    scan();
+    new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F2F2F2;font-family:Karla,system-ui,sans-serif;color:#222022;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#194C38;text-decoration:none}a:hover{color:#0f3526}
+[data-reveal]{opacity:1}
+html.soul-js [data-reveal]{opacity:0;will-change:opacity,transform}
+html.soul-js [data-reveal="up"]{transform:translateY(28px)}
+html.soul-js [data-reveal="down"]{transform:translateY(-22px)}
+html.soul-js [data-reveal="left"]{transform:translateX(-28px)}
+html.soul-js [data-reveal="scale"]{transform:scale(.94)}
+html.soul-js [data-reveal].soul-in{opacity:1;transform:none;transition:opacity .75s ease,transform .85s cubic-bezier(.22,.61,.36,1)}
+@keyframes soulfadeup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes souldrop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes soulfade{from{opacity:0}to{opacity:1}}
+@keyframes soulmarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style></helmet>
+
+<div style="width:100%;background:#FBFAF7;overflow:hidden">
+
+<header style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px clamp(24px,6vw,220px);background:rgba(251,250,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(34,32,34,.08)">
+  <image-slot id="soul-logo" style="width:150px;height:44px;min-width:0" shape="rect" fit="contain" placeholder="Logo"></image-slot>
+  <nav style="display:flex;flex-wrap:wrap;gap:12px 22px;font:400 14px/1 Karla,sans-serif;color:rgba(34,32,34,.7);white-space:nowrap">
+    <a href="#sobre" style="color:inherit" style-hover="color:#194C38">Sobre</a>
+    <a href="#metodo" style="color:inherit" style-hover="color:#194C38">Método Soul</a>
+    <a href="#medicos" style="color:inherit" style-hover="color:#194C38">Corpo clínico</a>
+    <a href="#especialidades" style="color:inherit" style-hover="color:#194C38">Especialidades</a>
+    <a href="#contato" style="color:inherit" style-hover="color:#194C38">Contato</a>
+  </nav>
+  <a href="#contato" style="background:#194C38;color:#F2EADC;font:500 14px/1 Karla,sans-serif;padding:13px 22px;border-radius:999px;white-space:nowrap" style-hover="background:#0f3526">Agendar avaliação</a>
+</header>
+
+<section style="position:relative;min-height:560px;display:flex;align-items:flex-end;background:#194C38">
+  <div style="position:absolute;inset:0;background:#0f3526;animation:soulfade 1.2s ease both">
+    {{ heroVideoEl }}
+    <sc-if value="{{ noVideo }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;right:24px;top:24px;padding:10px 16px;border:1px dashed rgba(242,234,220,.4);border-radius:999px;font:400 11px/1 Karla,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,234,220,.8)">Vídeo em loop, sem áudio — URL em Tweaks</div></sc-if>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,76,56,.15) 0%,rgba(25,76,56,.55) 55%,rgba(15,40,30,.9) 100%);pointer-events:none"></div>
+  <div style="position:relative;padding:72px clamp(40px,8vw,220px) 56px;max-width:760px;pointer-events:none">
+    <span style="display:inline-block;font:400 11px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#90BA95;margin-bottom:22px;animation:souldrop .8s ease both">Medicina integrativa · Presidente Prudente</span>
+    <h1 style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(36px,5vw,60px);line-height:1.06;color:#fff;margin:0 0 20px;text-wrap:pretty;animation:soulfadeup .9s ease .12s both">Medicina integrativa para viver melhor</h1>
+    <p style="font:300 18px/1.6 Karla,sans-serif;color:rgba(242,234,220,.88);margin:0 0 32px;max-width:520px;text-wrap:pretty;animation:soulfadeup .9s ease .24s both">Investigação clínica profunda, plano individual e acompanhamento contínuo. Atendimento presencial e online.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;pointer-events:auto;animation:soulfadeup .9s ease .36s both">
+      <a href="#contato" style="background:#F2EADC;color:#194C38;font:500 15px/1 Karla,sans-serif;padding:16px 28px;border-radius:999px" style-hover="background:#fff">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<div style="background:#143427"><svg viewBox="0 0 1200 104" preserveAspectRatio="none" style="display:block;width:100%;height:104px"><path d="M-4 104 L-4 62 C 170 4 430 110 604 54 C 776 0 1032 112 1204 50 L1204 104 Z" fill="#FBFAF7"></path></svg></div>
+
+<section id="sobre" style="padding:96px clamp(40px,8vw,220px);scroll-margin-top:80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:64px;align-items:center">
+  <div>
+    <span data-reveal="down" style="display:block;font:400 11px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#194C38;margin-bottom:20px">Sobre a Clínica Soul</span>
+    <h2 data-reveal="up" style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0 0 22px;color:#222022;text-wrap:pretty">Uma clínica construída em torno da escuta</h2>
+    <p data-reveal="up" style="font:300 17px/1.7 Karla,sans-serif;color:rgba(34,32,34,.72);margin:0 0 16px;text-wrap:pretty">A Soul nasceu da convicção de que consulta de quinze minutos não resolve queixa que se acumulou por anos. Cada paciente começa por uma avaliação longa, com história de vida, hábitos, exames e metas.</p>
+    <p data-reveal="up" style="font:300 17px/1.7 Karla,sans-serif;color:rgba(34,32,34,.72);margin:0;text-wrap:pretty">O cuidado segue depois da consulta: retornos programados, ajustes de conduta e contato direto com a equipe.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:180px 140px;gap:14px;min-width:0">
+    <div data-reveal="scale" style="grid-column:1 / span 2;min-width:0"><image-slot id="soul-sobre-1" radius="4" placeholder="Recepção da clínica"></image-slot></div>
+    <image-slot data-reveal="scale" id="soul-sobre-2" style="min-width:0" radius="4" placeholder="Consultório"></image-slot>
+    <image-slot data-reveal="scale" id="soul-sobre-3" style="min-width:0" radius="4" placeholder="Detalhe / equipamento"></image-slot>
+  </div>
+</section>
+
+<div style="background:#FBFAF7"><svg viewBox="0 0 1200 104" preserveAspectRatio="none" style="display:block;width:100%;height:104px"><path d="M-4 104 L-4 30 C 170 -26 430 80 604 24 C 776 -28 1032 84 1204 20 L1204 104 Z" fill="#90BA95"></path><path d="M-4 104 L-4 62 C 170 4 430 110 604 54 C 776 0 1032 112 1204 50 L1204 104 Z" fill="#194C38"></path></svg></div>
+
+<section id="metodo" style="padding:96px clamp(40px,8vw,220px);scroll-margin-top:80px;background:#194C38;color:#F2EADC">
+  <div style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:64px;align-items:start">
+    <div>
+      <span data-reveal="down" style="display:block;font:400 11px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#90BA95;margin-bottom:20px">Método Soul</span>
+      <h2 data-reveal="up" style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0 0 22px;color:#fff;text-wrap:pretty">Quatro etapas, um plano só seu</h2>
+      <div data-reveal="scale" style="height:240px;border-radius:4px;overflow:hidden"><image-slot id="soul-metodo" radius="4" placeholder="Médica em atendimento"></image-slot></div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="padding:26px 0;border-top:1px solid rgba(242,234,220,.2)">
+        <h3 data-reveal="left" style="font-family:Marcellus,serif;font-weight:400;font-size:22px;margin:0 0 8px;color:#fff">Escuta e avaliação</h3><p style="font:300 15px/1.65 Karla,sans-serif;color:rgba(242,234,220,.75);margin:0">Consulta de até 60 minutos: história clínica completa, hábitos, sono, rotina e objetivos.</p>
+      </div>
+      <div style="padding:26px 0;border-top:1px solid rgba(242,234,220,.2)">
+        <h3 data-reveal="left" style="font-family:Marcellus,serif;font-weight:400;font-size:22px;margin:0 0 8px;color:#fff">Exames e bioimpedância</h3><p style="font:300 15px/1.65 Karla,sans-serif;color:rgba(242,234,220,.75);margin:0">Painel laboratorial dirigido e composição corporal medida na própria clínica.</p>
+      </div>
+      <div style="padding:26px 0;border-top:1px solid rgba(242,234,220,.2)">
+        <h3 data-reveal="left" style="font-family:Marcellus,serif;font-weight:400;font-size:22px;margin:0 0 8px;color:#fff">Plano individual</h3><p style="font:300 15px/1.65 Karla,sans-serif;color:rgba(242,234,220,.75);margin:0">Conduta escrita e explicada: medicação quando necessária, nutrição, treino e sono.</p>
+      </div>
+      <div style="padding:26px 0;border-top:1px solid rgba(242,234,220,.2);border-bottom:1px solid rgba(242,234,220,.2)">
+        <h3 data-reveal="left" style="font-family:Marcellus,serif;font-weight:400;font-size:22px;margin:0 0 8px;color:#fff">Acompanhamento</h3><p style="font:300 15px/1.65 Karla,sans-serif;color:rgba(242,234,220,.75);margin:0">Retornos programados, ajustes de conduta e canal direto com a equipe entre consultas.</p>
+      </div>
+      <a href="#contato" style="align-self:flex-start;margin-top:32px;background:#F2EADC;color:#194C38;font:500 15px/1 Karla,sans-serif;padding:16px 28px;border-radius:999px" style-hover="background:#fff">Começar pela avaliação</a>
+    </div>
+  </div>
+</section>
+
+<div style="background:#194C38"><svg viewBox="0 0 1200 104" preserveAspectRatio="none" style="display:block;width:100%;height:104px"><path d="M-4 104 L-4 62 C 170 4 430 110 604 54 C 776 0 1032 112 1204 50 L1204 104 Z" fill="#FBFAF7"></path></svg></div>
+
+<section id="medicos" style="padding:96px 0;scroll-margin-top:80px;overflow:hidden">
+  <div style="padding:0 clamp(40px,8vw,220px)">
+    <span data-reveal="down" style="display:block;font:400 11px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#194C38;margin-bottom:20px">Corpo clínico</span>
+    <h2 data-reveal="up" style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0 0 12px;max-width:620px;text-wrap:pretty">Quem vai cuidar de você</h2>
+    <p data-reveal="up" style="font:300 16px/1.7 Karla,sans-serif;color:rgba(34,32,34,.6);margin:0 0 40px">Passe o cursor sobre um card para pausar e ver o perfil completo.</p>
+  </div>
+  <div style="width:100%;overflow:hidden">
+    <div style="display:flex;width:max-content;padding:20px 0;animation:soulmarquee 42s linear infinite;animation-play-state:{{ marquee }}">
+      <sc-for list="{{ docs }}" as="d" hint-placeholder-count="6">
+        <div onMouseEnter="{{ d.enter }}" onMouseLeave="{{ d.leave }}" style="flex:none;width:268px;margin-right:20px;background:#F2F2F2;border-radius:4px;overflow:hidden;transform:{{ d.tf }};box-shadow:{{ d.sh }};transition:transform .35s ease,box-shadow .35s ease;cursor:pointer">
+          <div style="height:300px;min-width:0"><image-slot id="{{ d.slot }}" shape="rect" placeholder="Retrato"></image-slot></div>
+          <div style="padding:20px">
+            <h3 style="font-family:Marcellus,serif;font-weight:400;font-size:21px;margin:0 0 6px">{{ d.name }}</h3>
+            <div style="font:400 12px/1.3 Karla,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#194C38">{{ d.role }}</div>
+            <div style="max-height:{{ d.ih }};opacity:{{ d.io }};overflow:hidden;transition:max-height .35s ease,opacity .3s ease">
+              <p style="font:300 14px/1.6 Karla,sans-serif;color:rgba(34,32,34,.72);margin:14px 0 0">{{ d.bio }}</p>
+              <div style="font:500 13px/1 Karla,sans-serif;color:#194C38;margin-top:14px">Agendar com {{ d.short }} →</div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<div style="background:#FBFAF7"><svg viewBox="0 0 1200 104" preserveAspectRatio="none" style="display:block;width:100%;height:104px"><path d="M-4 104 L-4 30 C 170 -26 430 80 604 24 C 776 -28 1032 84 1204 20 L1204 104 Z" fill="#FAF6EC"></path><path d="M-4 104 L-4 62 C 170 4 430 110 604 54 C 776 0 1032 112 1204 50 L1204 104 Z" fill="#F2EADC"></path></svg></div>
+
+<section id="especialidades" style="padding:96px clamp(40px,8vw,220px);scroll-margin-top:80px;background:#F2EADC">
+  <span data-reveal="down" style="display:block;font:400 11px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#194C38;margin-bottom:20px">Especialidades</span>
+  <h2 data-reveal="up" style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0 0 44px;max-width:520px;text-wrap:pretty">O que tratamos na Soul</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(25,76,56,.18)">
+    <div data-reveal="up" style="background:#F2EADC;padding:30px 28px"><h3 style="font-family:Marcellus,serif;font-weight:400;font-size:21px;margin:0 0 10px;color:#194C38">Emagrecimento</h3><p style="font:300 15px/1.6 Karla,sans-serif;color:rgba(34,32,34,.7);margin:0">Investigação metabólica, composição corporal e conduta medicamentosa quando indicada.</p></div>
+    <div data-reveal="up" style="background:#F2EADC;padding:30px 28px"><h3 style="font-family:Marcellus,serif;font-weight:400;font-size:21px;margin:0 0 10px;color:#194C38">Saúde hormonal</h3><p style="font:300 15px/1.6 Karla,sans-serif;color:rgba(34,32,34,.7);margin:0">Tireoide, testosterona, ciclo menstrual e fertilidade avaliados em conjunto.</p></div>
+    <div data-reveal="up" style="background:#F2EADC;padding:30px 28px"><h3 style="font-family:Marcellus,serif;font-weight:400;font-size:21px;margin:0 0 10px;color:#194C38">Menopausa</h3><p style="font:300 15px/1.6 Karla,sans-serif;color:rgba(34,32,34,.7);margin:0">Sintomas, risco cardiovascular e ósseo, com discussão honesta sobre terapia hormonal.</p></div>
+    <div data-reveal="up" style="background:#F2EADC;padding:30px 28px"><h3 style="font-family:Marcellus,serif;font-weight:400;font-size:21px;margin:0 0 10px;color:#194C38">Medicina integrativa</h3><p style="font:300 15px/1.6 Karla,sans-serif;color:rgba(34,32,34,.7);margin:0">Fadiga, sono, intestino e imunidade tratados junto com o quadro clínico principal.</p></div>
+    <div data-reveal="up" style="background:#F2EADC;padding:30px 28px"><h3 style="font-family:Marcellus,serif;font-weight:400;font-size:21px;margin:0 0 10px;color:#194C38">Performance</h3><p style="font:300 15px/1.6 Karla,sans-serif;color:rgba(34,32,34,.7);margin:0">Acompanhamento de quem treina: energia, recuperação e prevenção de lesão.</p></div>
+    <div data-reveal="up" style="background:#F2EADC;padding:30px 28px"><h3 style="font-family:Marcellus,serif;font-weight:400;font-size:21px;margin:0 0 10px;color:#194C38">Procedimentos estéticos</h3><p style="font:300 15px/1.6 Karla,sans-serif;color:rgba(34,32,34,.7);margin:0">Toxina botulínica, criolipólise e protocolos corporais conduzidos por médico.</p></div>
+  </div>
+</section>
+
+<div style="background:#F2EADC"><svg viewBox="0 0 1200 104" preserveAspectRatio="none" style="display:block;width:100%;height:104px"><path d="M-4 104 L-4 62 C 170 4 430 110 604 54 C 776 0 1032 112 1204 50 L1204 104 Z" fill="#FBFAF7"></path></svg></div>
+
+<section style="padding:96px clamp(40px,8vw,220px)">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px">
+    <div>
+      <span data-reveal="down" style="display:block;font:400 11px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#194C38;margin-bottom:20px">Resultados</span>
+      <h2 data-reveal="up" style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0;max-width:620px;text-wrap:pretty">Histórias de quem seguiu o método</h2>
+    </div>
+  </div>
+
+  <div onTouchStart="{{ ts }}" onTouchEnd="{{ te }}" style="display:grid;margin:0 calc(-1 * clamp(40px,8vw,220px));padding:0 clamp(40px,8vw,220px);overflow-x:clip;overflow-y:visible">
+  <div onClick="{{ g0 }}" style="grid-area:1/1;justify-self:center;width:70%;min-height:430px;transform:{{ tf0 }};opacity:{{ op0 }};z-index:{{ z0 }};transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .45s ease;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch;cursor:pointer">
+    <div style="position:relative;height:100%;border-radius:4px;overflow:hidden;background:#222022;pointer-events:{{ pe0 }}">
+      <image-slot id="soul-result-1" shape="rect" placeholder="Vídeo depoimento 1 — thumbnail"></image-slot>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(15,40,30,.88));pointer-events:none">
+        <div style="font:400 12px/1 Karla,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#90BA95;margin-bottom:10px">Emagrecimento · 8 meses</div>
+        <p style="font-family:Marcellus,serif;font-size:22px;line-height:1.35;color:#fff;margin:0">“Foi a primeira vez que alguém olhou o meu caso por inteiro.”</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <blockquote style="margin:0;background:#F2F2F2;padding:28px;border-radius:4px;flex:1"><p style="font:300 17px/1.65 Karla,sans-serif;color:#222022;margin:0 0 16px;text-wrap:pretty">“Saí da consulta com um plano escrito e entendi, pela primeira vez, o que estava acontecendo com os meus exames.”</p><footer style="font:400 14px/1 Karla,sans-serif;color:rgba(34,32,34,.55)">Paciente, 38 anos · acompanhamento há 1 ano</footer></blockquote>
+      <blockquote style="margin:0;background:#194C38;padding:28px;border-radius:4px;flex:1"><p style="font:300 17px/1.65 Karla,sans-serif;color:#F2EADC;margin:0 0 16px;text-wrap:pretty">“O acompanhamento entre consultas fez toda a diferença. Nunca me senti sozinha no processo.”</p><footer style="font:400 14px/1 Karla,sans-serif;color:#90BA95">Paciente, 52 anos · menopausa</footer></blockquote>
+    </div>
+  </div>
+
+  <div onClick="{{ g1 }}" style="grid-area:1/1;justify-self:center;width:70%;min-height:430px;transform:{{ tf1 }};opacity:{{ op1 }};z-index:{{ z1 }};transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .45s ease;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch;cursor:pointer">
+    <div style="position:relative;height:100%;border-radius:4px;overflow:hidden;background:#222022;pointer-events:{{ pe1 }}">
+      <image-slot id="soul-result-2" shape="rect" placeholder="Vídeo depoimento 2 — thumbnail"></image-slot>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(15,40,30,.88));pointer-events:none">
+        <div style="font:400 12px/1 Karla,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#90BA95;margin-bottom:10px">Saúde hormonal · 1 ano</div>
+        <p style="font-family:Marcellus,serif;font-size:22px;line-height:1.35;color:#fff;margin:0">“Descobri a causa do cansaço que eu carregava havia anos.”</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <blockquote style="margin:0;background:#F2F2F2;padding:28px;border-radius:4px;flex:1"><p style="font:300 17px/1.65 Karla,sans-serif;color:#222022;margin:0 0 16px;text-wrap:pretty">“A investigação foi minuciosa. Cada exame tinha um motivo e me foi explicado com calma.”</p><footer style="font:400 14px/1 Karla,sans-serif;color:rgba(34,32,34,.55)">Paciente, 44 anos · tireoide</footer></blockquote>
+      <blockquote style="margin:0;background:#194C38;padding:28px;border-radius:4px;flex:1"><p style="font:300 17px/1.65 Karla,sans-serif;color:#F2EADC;margin:0 0 16px;text-wrap:pretty">“Voltei a dormir bem em dois meses. O plano cabia na minha rotina.”</p><footer style="font:400 14px/1 Karla,sans-serif;color:#90BA95">Paciente, 35 anos · sono e energia</footer></blockquote>
+    </div>
+  </div>
+
+  <div onClick="{{ g2 }}" style="grid-area:1/1;justify-self:center;width:70%;min-height:430px;transform:{{ tf2 }};opacity:{{ op2 }};z-index:{{ z2 }};transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .45s ease;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch;cursor:pointer">
+    <div style="position:relative;height:100%;border-radius:4px;overflow:hidden;background:#222022;pointer-events:{{ pe2 }}">
+      <image-slot id="soul-result-3" shape="rect" placeholder="Vídeo depoimento 3 — thumbnail"></image-slot>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(15,40,30,.88));pointer-events:none">
+        <div style="font:400 12px/1 Karla,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#90BA95;margin-bottom:10px">Performance · 6 meses</div>
+        <p style="font-family:Marcellus,serif;font-size:22px;line-height:1.35;color:#fff;margin:0">“Treino mais e me recupero melhor, com acompanhamento de perto.”</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <blockquote style="margin:0;background:#F2F2F2;padding:28px;border-radius:4px;flex:1"><p style="font:300 17px/1.65 Karla,sans-serif;color:#222022;margin:0 0 16px;text-wrap:pretty">“Ajustamos treino, alimentação e sono juntos. A diferença apareceu nos exames e no desempenho.”</p><footer style="font:400 14px/1 Karla,sans-serif;color:rgba(34,32,34,.55)">Paciente, 29 anos · corrida</footer></blockquote>
+      <blockquote style="margin:0;background:#194C38;padding:28px;border-radius:4px;flex:1"><p style="font:300 17px/1.65 Karla,sans-serif;color:#F2EADC;margin:0 0 16px;text-wrap:pretty">“O retorno programado me manteve no plano mesmo nas semanas difíceis.”</p><footer style="font:400 14px/1 Karla,sans-serif;color:#90BA95">Paciente, 41 anos · prevenção</footer></blockquote>
+    </div>
+  </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin:36px 0 0;justify-content:center">
+    <button type="button" onClick="{{ go0 }}" style="width:36px;height:4px;border:0;padding:0;cursor:pointer;border-radius:2px;background:{{ d0 }}"></button>
+    <button type="button" onClick="{{ go1 }}" style="width:36px;height:4px;border:0;padding:0;cursor:pointer;border-radius:2px;background:{{ d1 }}"></button>
+    <button type="button" onClick="{{ go2 }}" style="width:36px;height:4px;border:0;padding:0;cursor:pointer;border-radius:2px;background:{{ d2 }}"></button>
+  </div>
+</section>
+
+<div style="background:#FBFAF7"><svg viewBox="0 0 1200 104" preserveAspectRatio="none" style="display:block;width:100%;height:104px"><path d="M-4 104 L-4 30 C 170 -26 430 80 604 24 C 776 -28 1032 84 1204 20 L1204 104 Z" fill="#E2E6E1"></path><path d="M-4 104 L-4 62 C 170 4 430 110 604 54 C 776 0 1032 112 1204 50 L1204 104 Z" fill="#F2F2F2"></path></svg></div>
+
+<section style="padding:96px clamp(40px,8vw,220px);background:#F2F2F2">
+  <div style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start">
+    <div>
+      <span data-reveal="down" style="display:block;font:400 11px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#194C38;margin-bottom:20px">Perguntas frequentes</span>
+      <h2 data-reveal="up" style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.2;margin:0 0 16px;text-wrap:pretty">Antes de agendar</h2>
+      <p data-reveal="up" style="font:300 16px/1.7 Karla,sans-serif;color:rgba(34,32,34,.7);margin:0">Dúvidas que não estão aqui podem ser enviadas pelo WhatsApp da clínica.</p>
+    </div>
+    <div style="border-top:1px solid rgba(34,32,34,.14)">
+      <div data-reveal="up" style="border-bottom:1px solid rgba(34,32,34,.14)">
+        <button type="button" onClick="{{ t0 }}" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;padding:22px 0;cursor:pointer;text-align:left;font:400 18px/1.4 Marcellus,serif;color:#222022" style-hover="color:#194C38">Como funciona a primeira consulta?<span style="flex:none;font:300 22px/1 Karla,sans-serif;color:#194C38">{{ s0 }}</span></button>
+        <sc-if value="{{ o0 }}" hint-placeholder-val="{{ true }}"><p data-reveal="up" style="font:300 16px/1.7 Karla,sans-serif;color:rgba(34,32,34,.72);margin:0 0 24px;max-width:620px;text-wrap:pretty">A avaliação inicial dura até 60 minutos. Revisamos história clínica, hábitos, exames anteriores e objetivos, e definimos quais exames complementares fazem sentido.</p></sc-if>
+      </div>
+      <div data-reveal="up" style="border-bottom:1px solid rgba(34,32,34,.14)">
+        <button type="button" onClick="{{ t1 }}" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;padding:22px 0;cursor:pointer;text-align:left;font:400 18px/1.4 Marcellus,serif;color:#222022" style-hover="color:#194C38">Atendem por convênio?<span style="flex:none;font:300 22px/1 Karla,sans-serif;color:#194C38">{{ s1 }}</span></button>
+        <sc-if value="{{ o1 }}"><p data-reveal="up" style="font:300 16px/1.7 Karla,sans-serif;color:rgba(34,32,34,.72);margin:0 0 24px;max-width:620px;text-wrap:pretty">O atendimento é particular. Emitimos nota fiscal e relatório para reembolso, e a equipe orienta sobre o processo junto ao seu plano.</p></sc-if>
+      </div>
+      <div data-reveal="up" style="border-bottom:1px solid rgba(34,32,34,.14)">
+        <button type="button" onClick="{{ t2 }}" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;padding:22px 0;cursor:pointer;text-align:left;font:400 18px/1.4 Marcellus,serif;color:#222022" style-hover="color:#194C38">Há atendimento online?<span style="flex:none;font:300 22px/1 Karla,sans-serif;color:#194C38">{{ s2 }}</span></button>
+        <sc-if value="{{ o2 }}"><p data-reveal="up" style="font:300 16px/1.7 Karla,sans-serif;color:rgba(34,32,34,.72);margin:0 0 24px;max-width:620px;text-wrap:pretty">Sim. Consultas de retorno e parte das avaliações iniciais podem ser feitas por teleconsulta, com a mesma duração do atendimento presencial.</p></sc-if>
+      </div>
+      <div data-reveal="up" style="border-bottom:1px solid rgba(34,32,34,.14)">
+        <button type="button" onClick="{{ t3 }}" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;padding:22px 0;cursor:pointer;text-align:left;font:400 18px/1.4 Marcellus,serif;color:#222022" style-hover="color:#194C38">Os exames são feitos na clínica?<span style="flex:none;font:300 22px/1 Karla,sans-serif;color:#194C38">{{ s3 }}</span></button>
+        <sc-if value="{{ o3 }}"><p data-reveal="up" style="font:300 16px/1.7 Karla,sans-serif;color:rgba(34,32,34,.72);margin:0 0 24px;max-width:620px;text-wrap:pretty">Coleta laboratorial e bioimpedância são feitas no local. Exames de imagem são solicitados em parceiros próximos.</p></sc-if>
+      </div>
+      <div data-reveal="up" style="border-bottom:1px solid rgba(34,32,34,.14)">
+        <button type="button" onClick="{{ t4 }}" style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:20px;background:none;border:0;padding:22px 0;cursor:pointer;text-align:left;font:400 18px/1.4 Marcellus,serif;color:#222022" style-hover="color:#194C38">Quanto tempo dura o acompanhamento?<span style="flex:none;font:300 22px/1 Karla,sans-serif;color:#194C38">{{ s4 }}</span></button>
+        <sc-if value="{{ o4 }}"><p data-reveal="up" style="font:300 16px/1.7 Karla,sans-serif;color:rgba(34,32,34,.72);margin:0 0 24px;max-width:620px;text-wrap:pretty">Depende do caso. O plano inicial costuma prever retornos em 30 e 90 dias, com ajustes conforme a resposta ao tratamento.</p></sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contato" style="background:#222022;color:#F2EADC;padding:96px clamp(40px,8vw,220px);scroll-margin-top:80px">
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:stretch">
+    <div>
+      <span data-reveal="down" style="display:block;font:400 11px/1 Karla,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#90BA95;margin-bottom:20px">Contato</span>
+      <h2 data-reveal="up" style="font-family:Marcellus,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0 0 24px;color:#fff;text-wrap:pretty">Agende sua avaliação</h2>
+      <p data-reveal="up" style="font:300 17px/1.7 Karla,sans-serif;color:rgba(242,234,220,.78);margin:0 0 36px;max-width:440px;text-wrap:pretty">Fale com a equipe pelo WhatsApp e receba os horários disponíveis. Resposta em até um dia útil.</p>
+      <div data-reveal="up" style="display:flex;flex-direction:column;gap:20px;font:300 16px/1.6 Karla,sans-serif;color:rgba(242,234,220,.8)">
+        <div><div style="font:500 12px/1 Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#90BA95;margin-bottom:8px">Endereço</div>Rua Exemplo, 000 — Sala 00<br>Bairro, Presidente Prudente — SP</div>
+        <div><div style="font:500 12px/1 Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#90BA95;margin-bottom:8px">Horários</div>Segunda a sexta, 8h às 19h<br>Sábado, 8h às 12h</div>
+        <div><div style="font:500 12px/1 Karla,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#90BA95;margin-bottom:8px">Canais</div>(00) 00000-0000 · @clinicasoul<br>contato@clinicasoul.com.br</div>
+      </div>
+      <a href="#contato" style="display:inline-block;margin-top:36px;background:#90BA95;color:#0f3526;font:500 15px/1 Karla,sans-serif;padding:16px 28px;border-radius:999px" style-hover="background:#F2EADC">Falar no WhatsApp</a>
+    </div>
+    <div data-reveal="scale" style="min-height:520px;border-radius:4px;overflow:hidden;min-width:0"><image-slot id="soul-mapa" shape="rect" placeholder="Google Maps — localização da clínica"></image-slot></div>
+  </div>
+</section>
+
+<footer style="background:#194C38;color:rgba(242,234,220,.75);padding:36px clamp(40px,8vw,220px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font:300 14px/1.5 Karla,sans-serif">
+  <span style="font-family:Marcellus,serif;font-size:17px;letter-spacing:.16em;color:#F2EADC">CLÍNICA SOUL</span>
+  <span>Responsável técnico: Dr(a). Nome — CRM 00000</span>
+  <span>© 2026 Clínica Soul</span>
+</footer>
+</div>
+
+<sc-if value="{{ sticky }}" hint-placeholder-val="{{ true }}">
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px;padding:14px 24px;background:rgba(25,76,56,.96);backdrop-filter:blur(8px);color:#F2EADC;font:400 15px/1.3 Karla,sans-serif">
+  <span>Primeira avaliação com consulta estendida e bioimpedância</span>
+  <a href="#contato" style="background:#90BA95;color:#0f3526;font:500 14px/1 Karla,sans-serif;padding:13px 22px;border-radius:999px" style-hover="background:#F2EADC">Falar no WhatsApp</a>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroVideoUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;showStickyBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversão&quot;}}">
+const DOCS = [
+  { slot: "soul-med-1", name: "Dr(a). Nome Sobrenome", short: "Dr(a). Nome", role: "Endocrinologia · CRM 00000", bio: "Saúde hormonal, emagrecimento e menopausa, com conduta baseada em evidência e acompanhamento de longo prazo." },
+  { slot: "soul-med-2", name: "Dr(a). Nome Sobrenome", short: "Dr(a). Nome", role: "Medicina integrativa · CRM 00000", bio: "Fadiga, sono, imunidade e performance, unindo investigação laboratorial ampla a ajustes de rotina sustentáveis." },
+  { slot: "soul-med-3", name: "Dr(a). Nome Sobrenome", short: "Dr(a). Nome", role: "Estética e procedimentos · CRM 00000", bio: "Toxina botulínica, criolipólise e protocolos corporais, sempre integrados ao plano clínico do paciente." },
+  { slot: "soul-med-4", name: "Dr(a). Nome Sobrenome", short: "Dr(a). Nome", role: "Nutrologia · CRM 00000", bio: "Plano alimentar individual, composição corporal e suporte para mudanças que se sustentam na rotina." },
+  { slot: "soul-med-5", name: "Dr(a). Nome Sobrenome", short: "Dr(a). Nome", role: "Ginecologia · CRM 00000", bio: "Ciclo menstrual, contracepção, climatério e saúde íntima, com escuta e tempo de consulta ampliados." }
+];
+
+class Component extends DCLogic {
+  state = { open: 0, hover: -1, slide: 0 };
+  step(dir) { this.setState(s => ({ slide: (s.slide + dir + 3) % 3 })); }
+
+  renderVals() {
+    const v = {
+      sticky: this.props.showStickyBar ?? true,
+      marquee: this.state.hover >= 0 ? "paused" : "running",
+      noVideo: !this.props.heroVideoUrl,
+      heroVideoEl: this.props.heroVideoUrl
+        ? React.createElement("video", { src: this.props.heroVideoUrl, autoPlay: true, muted: true, loop: true, playsInline: true, style: { width: "100%", height: "100%", objectFit: "cover", display: "block" } })
+        : null,
+      ts: e => { this.tx = e.touches[0].clientX; },
+      te: e => {
+        const dx = e.changedTouches[0].clientX - (this.tx ?? 0);
+        if (Math.abs(dx) > 40) this.step(dx < 0 ? 1 : -1);
+      }
+    };
+    for (let i = 0; i < 3; i++) {
+      const rel = ((i - this.state.slide + 1) % 3 + 3) % 3 - 1;
+      v["tf" + i] = "translateX(" + rel * 104 + "%) scale(" + (rel === 0 ? 1 : 0.84) + ")";
+      v["op" + i] = rel === 0 ? 1 : 0.42;
+      v["pe" + i] = rel === 0 ? "auto" : "none";
+      v["z" + i] = rel === 0 ? 2 : 1;
+      v["d" + i] = this.state.slide === i ? "#194C38" : "rgba(25,76,56,.22)";
+      v["g" + i] = () => this.setState({ slide: i });
+      v["go" + i] = () => this.setState({ slide: i });
+    }
+    for (let i = 0; i < 5; i++) {
+      v["o" + i] = this.state.open === i;
+      v["s" + i] = this.state.open === i ? "–" : "+";
+      v["t" + i] = () => this.setState(s => ({ open: s.open === i ? -1 : i }));
+    }
+    const track = [];
+    for (let pass = 0; pass < 2; pass++) {
+      DOCS.forEach((d, i) => {
+        const idx = pass * DOCS.length + i;
+        const on = this.state.hover === idx;
+        track.push({
+          slot: d.slot,
+          name: d.name,
+          short: d.short,
+          role: d.role,
+          bio: d.bio,
+          tf: on ? "scale(1.05)" : "scale(1)",
+          sh: on ? "0 18px 40px rgba(25,76,56,.22)" : "none",
+          ih: on ? "200px" : "0px",
+          io: on ? 1 : 0,
+          enter: () => this.setState({ hover: idx }),
+          leave: () => this.setState({ hover: -1 })
+        });
+      });
+    }
+    v.docs = track;
+    return v;
+  }
+}
+</script>
+</body>
+</html>
